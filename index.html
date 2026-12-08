@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#fdfbf7">
+  <title>じぇみちゃん新聞</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: #fdfbf7; color: #2b2b2b; line-height: 1.65; padding: 14px;
+      max-width: 640px; margin: 0 auto;
+    }
+    header {
+      border-top: 4px solid #2b2b2b; border-bottom: 2px solid #2b2b2b;
+      padding: 12px 0; text-align: center; margin-bottom: 14px;
+    }
+    .paper-title { font-size: 26px; font-weight: 900; letter-spacing: 0.08em; }
+    .paper-sub { font-size: 12px; color: #666; margin-top: 4px; }
+    .box {
+      background: #fff; border: 1px solid #dcd6c8; border-radius: 10px;
+      padding: 13px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .box-title {
+      font-size: 14px; font-weight: 800; color: #1a5f7a;
+      border-bottom: 1px dashed #dcd6c8; padding-bottom: 5px; margin-bottom: 8px;
+    }
+    .weather-main { font-size: 16px; font-weight: 700; color: #d9534f; }
+    .memo { font-size: 13px; color: #555; margin-top: 4px; }
+    .market-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+    .market-item { background: #f7f4ec; padding: 7px 4px; border-radius: 6px; font-size: 12px; }
+    .market-val { font-weight: 800; font-size: 13px; color: #222; margin-top: 2px; }
+    .news-h { font-size: 16px; font-weight: 800; margin-bottom: 6px; color: #111; }
+    .news-b { font-size: 14px; color: #333; white-space: pre-line; }
+    .simple-tag {
+      background: #eef7fa; border-left: 4px solid #1a5f7a;
+      padding: 8px 10px; margin-top: 8px; font-size: 13px; font-weight: 700; border-radius: 4px;
+    }
+    ul { padding-left: 18px; font-size: 14px; }
+    li { margin-bottom: 4px; }
+    .fortune-box { background: #fff9f0; border-color: #f0d5a8; text-align: center; }
+    .fortune-btn {
+      background: #ff8c42; color: #fff; border: none; border-radius: 20px;
+      padding: 10px 22px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 6px;
+    }
+    .fortune-res { margin-top: 10px; font-size: 14px; font-weight: 700; color: #b85d19; }
+    footer { text-align: center; font-size: 11px; color: #888; padding: 14px 0 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="paper-title">📰 じぇみちゃん新聞</div>
+    <div class="paper-sub" id="date">読み込み中...</div>
+  </header>
+
+  <div class="box">
+    <div class="box-title">🌤️ 今日の天気・服装メモ（広島県大竹市）</div>
+    <div class="weather-main" id="weather">---</div>
+    <div class="memo" id="clothMemo">---</div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">📈 マーケット・為替チェック</div>
+    <div class="market-grid">
+      <div class="market-item">日経平均<div class="market-val" id="nikkei">---</div></div>
+      <div class="market-item">TOPIX<div class="market-val" id="topix">---</div></div>
+      <div class="market-item">ドル円<div class="market-val" id="usdjpy">---</div></div>
+    </div>
+    <div class="memo" id="econMemo">---</div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">⚡ 3行ハイライト</div>
+    <ul id="highlights"><li>読み込み中...</li></ul>
+  </div>
+
+  <div class="box">
+    <div class="box-title">🔥 今日の注目ニュース</div>
+    <div class="news-h" id="news1Title">---</div>
+    <div class="news-b" id="news1Body">---</div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">🧪 化学・サイエンスの話題</div>
+    <div class="news-h" id="news2Title">---</div>
+    <div class="news-b" id="news2Body">---</div>
+    <div class="simple-tag" id="news2Simple">---</div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">💰 投資・経済ニュース</div>
+    <div class="news-h" id="news3Title">---</div>
+    <div class="news-b" id="news3Body">---</div>
+    <div class="simple-tag" id="news3Simple">---</div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">🌟 M!LK・EBiDAN チェック</div>
+    <div class="news-b" id="news4Body">---</div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">☕ 今日の小話・豆知識</div>
+    <div class="news-h" id="news5Title">---</div>
+    <div class="news-b" id="news5Body">---</div>
+  </div>
+
+  <div class="box fortune-box">
+    <div class="box-title" style="color:#b85d19;">♓ うお座の今日の運勢</div>
+    <button class="fortune-btn" onclick="drawFortune()">✨ 今日の運勢を占う！</button>
+    <div class="fortune-res" id="fortuneRes"></div>
+  </div>
+
+  <footer>毎朝7時ごろ自動更新 ／ じぇみちゃん新聞</footer>
+
+  <script>
+    fetch('./news.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        ['date','weather','clothMemo','nikkei','topix','usdjpy','econMemo',
+         'news1Title','news1Body','news2Title','news2Body','news2Simple',
+         'news3Title','news3Body','news3Simple','news4Body','news5Title','news5Body']
+        .forEach(k => { if (d[k]) document.getElementById(k).textContent = d[k]; });
+        if (Array.isArray(d.highlights)) {
+          document.getElementById('highlights').innerHTML = d.highlights.map(x => `<li>${x}</li>`).join('');
+        }
+      })
+      .catch(() => { document.getElementById('date').textContent = '初回データ作成待ち！'; });
+
+    function drawFortune() {
+      const items = [
+        "🌟 大吉！直感が冴えわたる日。好きな飲み物で一息つくとさらに運気UP！",
+        "✨ 中吉！コツコツ積み重ねたことが実を結ぶ予感。新しい発見がありそう！",
+        "🍀 吉！穏やかで心地よい1日。ラッキーカラーは爽やかなブルー系💙",
+        "🎵 小吉！推し活や好きな音楽がエネルギーをくれる日。無理せずマイペースに！"
+      ];
+      const todayKey = new Date().toDateString();
+      let hash = 0;
+      for (let i = 0; i < todayKey.length; i++) hash += todayKey.charCodeAt(i);
+      document.getElementById('fortuneRes').textContent = items[hash % items.length];
+    }
+  </script>
+</body>
+</html>
